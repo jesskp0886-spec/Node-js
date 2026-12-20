@@ -1,63 +1,341 @@
-# FaithConnect: Multi-Faith Religious & Rituals Service Marketplace (MERN)
+<div align="center">
 
-Built only from the FaithConnect blueprint: Node.js + Express + MongoDB/Mongoose backend, React + Tailwind + React Router + Redux Toolkit + TanStack Query frontend, Razorpay payments.
+# 🕉️ ☪️ ✝️ FaithConnect ☬ ☸️ 🕎
 
-## What you need installed
-1. Node.js 18 or newer
-2. MongoDB (local Community Server, or a MongoDB Atlas connection string)
-3. Razorpay test keys (Dashboard > Settings > API Keys)
+### 🙏 A Multi-Faith Religious & Rituals Service Marketplace
 
-## Setup
-Copy `server/.env.example` to `server/.env` (this file is git-ignored; never commit it) and set `MONGO_URI`, two different random `JWT_SECRET` / `JWT_REFRESH_SECRET` values, the Razorpay keys (only needed when `DEMO_PAYMENTS=false`) and your Admin login (`ADMIN_EMAIL`, `ADMIN_PASSWORD`). The server refuses to start in production with placeholder secrets or demo payments switched on.
+*Find, book and pay verified priests, imams, pastors, granthis and monks for your ceremonies, all in one place.*
 
+## 📸 Screenshots
+
+### 🏠 Landing Page
+![Landing Page](docs/screenshots/01-landing.png)
+
+### 🙏 Choose Your Tradition (Faith Pages)
+![Faith Page](docs/screenshots/02-faith-page.png)
+
+### 🔍 Browse & Search Officiants
+![Browse](docs/screenshots/03-browse.png)
+
+### 📿 Ceremony Details & Booking
+![Ceremony](docs/screenshots/04-ceremony-booking.png)
+
+### 💳 Secure Payment (Razorpay / Demo Checkout)
+![Payment](docs/screenshots/05-payment.png)
+
+### 📅 My Bookings (with Arrival OTP)
+![My Bookings](docs/screenshots/06-my-bookings.png)
+
+### 🧑‍🏫 Officiant Dashboard
+![Provider Dashboard](docs/screenshots/07-provider-dashboard.png)
+
+### 🛡️ Admin Dashboard
+![Admin Dashboard](docs/screenshots/08-admin-dashboard.png)
+
+### 🔐 Login / Register
+![Login](docs/screenshots/09-login.png)
+
+## 🎬 Demo & Video
+
+| | Link |
+|---|---|
+| 🌐 **Live Demo** | [https://YOUR-DEMO-LINK-HERE](https://drive.google.com/file/d/1bOTK_3m2bWxUYJAXVcqAne9lC-01N_8w/view?usp=sharing) |
+| 🎥 **Explanation Video** | [https://YOUR-VIDEO-LINK-HERE](https://drive.google.com/file/d/1zvdlGKyqw-KUKyMTtT4zjoG0oAOn6hsh/view?usp=sharing) |
+
+</div>
+
+---
+
+## 📑 Table of Contents
+
+- [✨ About the Project](#-about-the-project)
+- [🎬 Demo & Video](#-demo--video)
+- [📸 Screenshots](#-screenshots)
+- [🚀 Features](#-features)
+- [🛠️ Tech Stack](#️-tech-stack)
+- [📂 Project Structure](#-project-structure)
+- [⚙️ Installation & Setup](#️-installation--setup)
+- [🔑 Demo Logins](#-demo-logins)
+- [🔄 How It Works](#-how-it-works)
+- [🛡️ Security & Moderation](#️-security--moderation)
+- [🧪 Testing](#-testing)
+- [🖼️ Customising Images](#️-customising-images)
+- [🚧 Not Included](#-not-included)
+- [👨‍💻 Author](#-author)
+
+---
+
+## ✨ About the Project
+
+**FaithConnect** connects families with **verified religious officiants** for ceremonies such as *Griha Pravesh, Nikah, Baptism, Anand Karaj, Jashan, Paritta Chanting* and more.
+
+🙋 **Families** search, compare, book and pay securely.
+🧑‍🏫 **Officiants** register, get verified, list their services and receive earnings.
+🛡️ **Admins** verify officiants, approve listings, handle refunds, payouts and disputes.
+
+### 🌍 Traditions Covered
+
+| | Tradition | | Tradition |
+|---|---|---|---|
+| 🕉️ | Hinduism | ☬ | Sikhism |
+| ☪️ | Islam | 🪷 | Jainism |
+| ☸️ | Buddhism | 🔥 | Zoroastrianism |
+| ✝️ | Christianity | 💻 | Online / Virtual Services |
+
+---
+
+## 🚀 Features
+
+### 👨‍👩‍👧 For Families
+- 🔎 Search ceremonies by tradition, language, denomination, location and price
+- 🎨 Dedicated themed page for every faith (`/faith/<name>`)
+- ✅ Only **admin-verified** officiants and **approved** listings are shown
+- 📦 Choose a package, date, time slot and venue (pin code checked against the officiant's service area)
+- 💳 Pay securely with **Razorpay** (or fake demo checkout)
+- 🔢 Get a **4-digit arrival OTP** for every confirmed booking
+- ⭐ Rate and review after the ceremony
+- 🎫 Raise support tickets / disputes
+
+### 🧑‍🏫 For Officiants
+- 📝 Register and submit **KYC documents** (PDF / JPG / PNG)
+- 🗓️ Add availability slots and block dates
+- 📋 Create ceremony listings with packages and material lists
+- 🔢 Enter the family's OTP to complete a ceremony
+- 💰 Track earnings, held balance and payout history
+- 💸 Request payouts
+- 🎫 Raise tickets on bookings
+
+### 🛡️ For Admins
+- ✔️ Approve / reject officiants and listings
+- 📚 Manage religions and ceremony categories
+- 📅 View all bookings and process **refunds** (real Razorpay refunds for live payments)
+- 💵 Process payouts (blocked while a dispute is open)
+- 👥 Manage users, reviews and view analytics
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| 🎨 **Frontend** | React 18, Vite, Tailwind CSS, React Router v6, Redux Toolkit, TanStack Query, Axios |
+| ⚙️ **Backend** | Node.js, Express, Mongoose |
+| 🗄️ **Database** | MongoDB (local or Atlas) |
+| 🔐 **Auth** | JWT (access + refresh token cookies), bcryptjs |
+| 💳 **Payments** | Razorpay (with demo mode) |
+| 🛡️ **Security** | Helmet, CORS, express-validator, rate limiting, input sanitising |
+| 📁 **Uploads** | Multer |
+| 🧪 **Testing** | Node's built-in test runner |
+
+---
+
+## 📂 Project Structure
+
+```
+faithconnect/
+├── 📁 client/                  # ⚛️ React frontend (Vite + Tailwind)
+│   ├── public/faiths/          # 🖼️ Faith images (hero, about, photos)
+│   └── src/
+│       ├── components/         # 🧩 Reusable UI (logos, motifs, art)
+│       ├── pages/              # 📄 Landing, Home, FaithPage, Ceremony,
+│       │                       #    Auth, MyBookings, Provider/Admin dashboards
+│       ├── store/              # 🗃️ Redux Toolkit (auth)
+│       └── lib/                # 🔧 API client, faith themes, helpers
+│
+├── 📁 server/                  # 🟢 Node + Express backend
+│   ├── routes/                 # 🛣️ auth, discovery, provider, booking,
+│   │                           #    payment, admin, complaints
+│   ├── models/                 # 🗄️ Mongoose models
+│   ├── middleware/             # 🔐 Auth guards
+│   ├── utils/                  # 🧰 security, validators, payouts, sweeper, seed
+│   └── test/                   # 🧪 Unit tests
+│
+├── 📄 CHANGES.md               # 📝 Review fixes log
+└── 📄 README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 📋 Prerequisites
+- ✅ **Node.js 18+**
+- ✅ **MongoDB** (local Community Server or MongoDB Atlas)
+- ✅ **Razorpay test keys** *(optional, only when `DEMO_PAYMENTS=false`)*
+
+### 1️⃣ Clone the repository
+```bash
+git clone https://github.com/YOUR-USERNAME/faithconnect.git
+cd faithconnect
+```
+
+### 2️⃣ Configure the server
+Create `server/.env` (this file is git-ignored, **never commit it** 🚫):
+
+```env
+NODE_ENV=development
+PORT=5001
+CLIENT_URL=http://localhost:5173
+MONGO_URI=mongodb://127.0.0.1:27017/faithconnect
+
+# 🔑 Use two DIFFERENT long random strings
+JWT_SECRET=change_me_to_a_long_random_string
+JWT_REFRESH_SECRET=change_me_to_another_long_random_string
+
+# 💳 Payments
+DEMO_PAYMENTS=true
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+# 💰 Business rules
+COMMISSION_PERCENT=10
+REVIEW_WINDOW_DAYS=7
+
+# 🛡️ Admin account created by the seed script
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=ChangeThisPassword123!
+
+# Optional extras
+# DNS_SERVERS=8.8.8.8,1.1.1.1   (if Atlas SRV lookup fails)
+# TRUST_PROXY=true              (when behind a reverse proxy)
+```
+
+### 3️⃣ Start the backend 🟢
 ```bash
 cd server
 npm install
-npm test          # unit tests for the security and validation logic (no database needed)
-npm run seed      # creates religions/ceremony categories from the blueprint + the Admin account
-npm run dev       # API on http://localhost:5001
-
-cd ../client      # in a second terminal
-npm install
-npm run dev       # website on http://localhost:5173
+npm test          # 🧪 unit tests (no database needed)
+npm run seed      # 🌱 categories + admin + 24 demo officiants
+npm run dev       # 🚀 API on http://localhost:5001
 ```
 
-## Flow
-1. Officiant registers as a provider, submits KYC documents.
-2. Admin approves the officiant (Admin > Officiants) and the officiant's ceremony listings (Admin > Listings).
-3. Officiant adds available slots; families search, pick a package, pay through Razorpay.
-4. Payment is verified (signature + webhook), booking is confirmed and a 4-digit OTP is generated.
-5. Officiant enters the OTP to complete the ceremony. Earnings are held until the family reviews (or `REVIEW_WINDOW_DAYS`, default 7, pass), then they move to the withdrawable balance and Admin processes the payout.
+### 4️⃣ Start the frontend ⚛️
+Open a **second terminal**:
+```bash
+cd client
+npm install
+npm run dev       # 🌐 Website on http://localhost:5173
+```
 
-## Moderation, security and money rules
-- Only listings the Admin approved, from officiants the Admin verified, appear in search, officiant lists, reviews and the landing page, and only those can be booked.
-- A booking's venue pin code must be one the officiant serves (online services are exempt).
-- The arrival OTP locks a booking for 15 minutes after 5 wrong codes (attempts are counted atomically before comparing), plus a per-user rate limit.
-- Rate limits: login, registration, password reset, booking, payments, payout requests, support tickets and the contact form. Set `TRUST_PROXY=true` behind a reverse proxy. The limiter is in-memory; use a shared store (e.g. Redis) if you run several server instances.
-- All write endpoints validate input with `express-validator` or the shared helpers in `server/utils/validators.js`; Mongo operator keys are stripped from every request; admin search is regex-escaped; uploads are limited to PDF/JPG/PNG with server-generated file names.
-- Unpaid bookings expire after 15 minutes. A background sweeper (database driven, survives restarts) frees their slots. A payment that arrives after expiry re-takes the slot if it is still free, otherwise it is queued for refund.
-- Cancelling a paid booking queues a refund. In Admin > Bookings the Refund button calls Razorpay for real payments (demo payments are just marked), cancels the booking and reverses any earnings already credited.
-- Support tickets can be raised by families and by officiants. A payout is not released while a dispute on that booking is open.
+### 5️⃣ Open the app 🎉
+Visit 👉 **http://localhost:5173**
 
-## Not included
-Email/SMS delivery (the password reset link is printed in the server console), QR-code check-in, and integration tests that need a running MongoDB and Razorpay account.
+---
 
-## Faith pages
-Each tradition has its own themed page at `/faith/<name>` (hinduism, islam, buddhism, christianity, sikhism, jainism, zoroastrianism, online), linked from the "Choose your tradition" tiles on the home page. Each page shows the faith's colours, its ceremonies (from the admin's categories), live listings and the booking steps.
+## 🔑 Demo Logins
 
-Images are in `client/public/faiths/<name>/`. To change or add one, drop a file with the same name in that folder:
-`hero.jpg`, `about.jpg`, `photo1.jpg` to `photo4.jpg`, `arch1.png` to `arch5.png`.
-If a file is missing, the page simply shows the faith's colour background instead.
-Colours, headings and intro text are in `client/src/lib/faiths.js`.
+After running `npm run seed`, use password **`Demo@1234`** 🔐
 
-## Ceremony pictures
-Every ceremony card (faith pages, home list, booking page) has a picture:
-- Hinduism, Islam and Buddhism use the template photos, with a small ceremony icon in the corner.
-- Other faiths use an illustrated icon (house, rings, water, flame, candle, book, beads, heart, screen, lamp or flower) in the faith's colours.
-- To use your own picture for a ceremony, save it as `client/public/faiths/<faith>/ceremonies/<ceremony-name>.jpg`, for example `client/public/faiths/hinduism/ceremonies/vivah.jpg`. Use lowercase letters and dashes for the name (`nikah-marriage.jpg`).
+| 👤 Role | 📧 Email |
+|---|---|
+| 👨‍👩‍👧 Family (User) | `family@demo.com` |
+| 🕉️ Hindu Priest (Provider) | `pandit.ramesh@demo.com` |
+| ☪️ Imam (Provider) | `imam.abdul@demo.com` |
+| ✝️ Pastor (Provider) | `pastor.joseph@demo.com` |
+| 🛡️ Admin | the `ADMIN_EMAIL` / `ADMIN_PASSWORD` you set in `.env` |
 
-## Demo mode
-- `DEMO_PAYMENTS=true` in `server/.env` (default) shows a fake checkout. No Razorpay account is needed and no real money moves.
-- `npm run seed` adds 24 demo officiants (3 per tradition), a bookable ceremony in every category, 30 days of availability, and demo reviews. Ratings are computed from those review documents. The seed skips demo data when `NODE_ENV=production`.
-- Demo logins, password `Demo@1234`: `family@demo.com`, `pandit.ramesh@demo.com`, `imam.abdul@demo.com`.
-- `/` is the landing page (About, Services, Reviews, Blog, Contact). `/browse` lists all ceremonies.
+> 💳 With `DEMO_PAYMENTS=true` the checkout is a **fake payment**, so no Razorpay account is needed and no real money moves.
+
+---
+
+## 🔄 How It Works
+
+```
+ 🧑‍🏫 Officiant registers ──▶ 📄 Submits KYC ──▶ 🛡️ Admin approves officiant & listings
+                                                          │
+                                                          ▼
+ 👨‍👩‍👧 Family searches ──▶ 📦 Picks package & slot ──▶ 💳 Pays via Razorpay
+                                                          │
+                                                          ▼
+                              ✅ Payment verified (signature + webhook)
+                                                          │
+                                                          ▼
+                              🔢 Booking confirmed + 4-digit OTP generated
+                                                          │
+                                                          ▼
+              🙏 Ceremony day: Officiant enters OTP ──▶ ✔️ Marked complete
+                                                          │
+                                                          ▼
+         ⭐ Family reviews (or 7 days pass) ──▶ 💰 Earnings released ──▶ 💸 Admin pays out
+```
+
+---
+
+## 🛡️ Security & Moderation
+
+- ✅ Only **approved listings** from **verified officiants** are searchable or bookable
+- 📍 Venue pin code must be inside the officiant's service area *(online services exempt)*
+- 🔢 OTP protection: atomic attempt counter, **5 wrong tries = 15 min lock**, constant-time compare
+- 🚦 Rate limits on login, register, password reset, booking, payments, payouts, tickets and contact
+- 🧼 Input validation with `express-validator`; Mongo operator keys (`$gt`, `a.b`) stripped from every request
+- 🔍 Regex-escaped admin search
+- 📁 Uploads limited to **PDF / JPG / PNG** with server-generated file names
+- ⏱️ Unpaid bookings **auto-expire after 15 minutes** (background sweeper frees the slot)
+- 💸 Refunds reverse credited earnings; payouts are blocked during open disputes
+- 🔒 Server refuses to start in production with placeholder secrets or demo payments enabled
+- 🪖 Helmet security headers + strict CORS
+
+---
+
+## 🧪 Testing
+
+```bash
+cd server
+npm test
+```
+
+✅ Covers the security helpers and validators (no database or Razorpay account needed).
+
+---
+
+## 🖼️ Customising Images
+
+- 🏞️ Faith images live in `client/public/faiths/<faith>/`
+  → `hero.jpg`, `about.jpg`, `photo1.jpg`–`photo4.jpg`, `arch1.png`–`arch5.png`
+- 🎨 Colours, headings and intro text: `client/src/lib/faiths.js`
+- 📿 Custom ceremony picture: `client/public/faiths/<faith>/ceremonies/<ceremony-name>.jpg`
+  *(lowercase with dashes, e.g. `nikah-marriage.jpg`)*
+
+---
+
+## 🚧 Not Included
+
+- 📧 Email / SMS delivery *(password reset link prints in the server console)*
+- 📱 QR-code check-in
+- 🔗 Integration tests needing live MongoDB + Razorpay
+
+---
+
+## 🗺️ Routes at a Glance
+
+| 🔗 Path | 📄 Page | 🔐 Access |
+|---|---|---|
+| `/` | Landing page | 🌍 Public |
+| `/browse` | Search all ceremonies | 🌍 Public |
+| `/faith/:slug` | Themed faith page | 🌍 Public |
+| `/ceremonies/:id` | Ceremony & booking | 🌍 Public |
+| `/login` `/register` | Authentication | 🌍 Public |
+| `/bookings` | My bookings | 👨‍👩‍👧 Family |
+| `/provider` | Officiant dashboard | 🧑‍🏫 Provider |
+| `/admin` | Admin dashboard | 🛡️ Admin |
+
+---
+
+## 👨‍💻 Author
+
+**Your Name**
+
+- 🐙 GitHub: [@YOUR-USERNAME](https://github.com/YOUR-USERNAME)
+- 💼 LinkedIn: [Your Name](https://linkedin.com/in/YOUR-PROFILE)
+- 📧 Email: your.email@example.com
+
+---
+
+<div align="center">
+
+### ⭐ If you like this project, please give it a star! ⭐
+
+Made with ❤️ and 🙏 for every tradition
+
+</div>
