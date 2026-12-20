@@ -9,31 +9,22 @@
 ## 📸 Screenshots
 
 ### 🏠 Landing Page
-![Landing Page](docs/screenshots/01-landing.png)
+![Landing Page](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-1.png)
 
 ### 🙏 Choose Your Tradition (Faith Pages)
-![Faith Page](docs/screenshots/02-faith-page.png)
-
-### 🔍 Browse & Search Officiants
-![Browse](docs/screenshots/03-browse.png)
+![Faith Page](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-2.png)
 
 ### 📿 Ceremony Details & Booking
-![Ceremony](docs/screenshots/04-ceremony-booking.png)
+![Ceremony](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-3.png)
 
 ### 💳 Secure Payment (Razorpay / Demo Checkout)
-![Payment](docs/screenshots/05-payment.png)
-
-### 📅 My Bookings (with Arrival OTP)
-![My Bookings](docs/screenshots/06-my-bookings.png)
+![Payment](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-4.png)
 
 ### 🧑‍🏫 Officiant Dashboard
-![Provider Dashboard](docs/screenshots/07-provider-dashboard.png)
+![Provider Dashboard](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-5.png)
 
 ### 🛡️ Admin Dashboard
-![Admin Dashboard](docs/screenshots/08-admin-dashboard.png)
-
-### 🔐 Login / Register
-![Login](docs/screenshots/09-login.png)
+![Admin Dashboard](https://github.com/jesskp0886-spec/Node-js/blob/627015326c9fd7a50a9df9cc817e7af343d5e8c4/Faithconnect/Output/img-6.png)
 
 ## 🎬 Demo & Video
 
